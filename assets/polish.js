@@ -14,6 +14,6 @@
         i = siblings.indexOf(el);
       }
     }
-    if (i > 0) el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms');
+    if (i > 0) el.style.setProperty('--d', Math.min(i, 3) * 60 + 'ms');
   });
 })();

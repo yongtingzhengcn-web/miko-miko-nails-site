@@ -11,24 +11,38 @@
   style.textContent = [
     '.mm-modal{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(20,17,15,.82);backdrop-filter:blur(6px)}',
     '.mm-modal.open{display:flex}',
-    '.mm-modal .frame{position:relative;width:min(1080px,100%);background:var(--paper);border:1px solid var(--ink)}',
-    '.mm-modal .frame.narrow{width:auto;max-width:100%;border:0;background:transparent}',
-    '.frame.narrow .mm-close{top:10px;right:10px}',
+    '.mm-modal .frame{position:relative;width:min(1080px,100%);background:var(--paper,#FBF9F4);border:1px solid var(--ink,#14110F)}',
+    '.mm-modal .frame.narrow{width:min(460px,100%);max-width:100%;border:1px solid var(--ink,#14110F);background:var(--paper,#FBF9F4);box-shadow:0 24px 64px rgba(20,17,15,.42)}',
+    '.frame.narrow .mm-close{top:14px;right:14px}',
+    '.offer-card{padding:clamp(28px,4.5vw,44px) clamp(24px,4vw,40px);color:var(--ink,#14110F);background:var(--paper,#FBF9F4)}',
+    '.offer-card .eyebrow2{font-family:var(--sans,"Jost",sans-serif);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3,#8B837B);margin-bottom:10px}',
+    '.offer-card h3{font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.06;color:var(--ink,#14110F);margin:0}',
+    '.offer-card h3 em{font-style:italic;color:var(--wine,#4A1420)}',
+    '.offer-card p{margin-top:12px;font-family:var(--sans,"Jost",sans-serif);font-size:13.5px;line-height:1.65;color:var(--ink-2,#3A3532)}',
+    '.offer-card form{display:flex;flex-direction:column;gap:10px;margin-top:20px}',
+    '.offer-card input[type=email]{width:100%;padding:13px 14px;border:1px solid var(--line,rgba(20,17,15,.22));background:#fff;color:var(--ink,#14110F);font-family:var(--sans,"Jost",sans-serif);font-size:13.5px;outline:none;transition:border-color .25s}',
+    '.offer-card input[type=email]:focus{border-color:var(--ink,#14110F)}',
+    '.offer-card button[type=submit]{width:100%;padding:14px 20px;background:var(--ink,#14110F);color:var(--paper,#FBF9F4);border:0;font-family:var(--sans,"Jost",sans-serif);font-size:10px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:background .3s}',
+    '.offer-card button[type=submit]:hover{background:var(--wine,#4A1420)}',
+    '.offer-card button[type=submit]:disabled{opacity:.5;cursor:not-allowed}',
+    '.offer-card .skip{display:inline-block;margin-top:14px;padding:4px 0;background:none;border:0;border-bottom:1px solid var(--line,rgba(20,17,15,.22));color:var(--ink-3,#8B837B);font-family:var(--sans,"Jost",sans-serif);font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}',
+    '.offer-card .skip:hover{color:var(--ink,#14110F);border-color:var(--ink,#14110F)}',
     '.mm-modal video{display:block;width:100%;height:auto;background:#000}',
-    '.mm-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);font-size:13px;line-height:1;color:var(--ink)}',
-    '.mm-close:hover{background:var(--ink);color:var(--paper)}',
-    '@media(max-width:700px){.mm-close{top:6px;right:6px}}',
+    '.mm-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:var(--paper,#FBF9F4);border:1px solid var(--ink,#14110F);font-size:13px;line-height:1;color:var(--ink,#14110F);cursor:pointer;display:grid;place-items:center}',
+    '.mm-close:hover{background:var(--ink,#14110F);color:var(--paper,#FBF9F4)}',
+    '@media(max-width:700px){.mm-close{top:10px;right:10px}}',
 
-    '.offer-wrap{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;align-items:center;gap:6px;transition:opacity .3s,transform .3s}',
+    '.offer-wrap{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;align-items:center;gap:6px;transition:opacity .3s,transform .3s,bottom .3s}',
+    'body.mm-has-consent .offer-wrap{bottom:76px}',
     '.offer-wrap.hide{opacity:0;transform:translateY(8px);pointer-events:none}',
-    '.offer-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--ink);color:var(--paper);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;box-shadow:0 12px 28px rgba(20,17,15,.22);transition:background .3s,transform .3s}',
-    '.offer-btn:hover{background:var(--wine);transform:translateY(-1px)}',
-    '.offer-x{flex:none;width:26px;height:26px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--ink-2);font-size:11px;line-height:1;box-shadow:0 6px 16px rgba(20,17,15,.15)}',
-    '.offer-x:hover{background:var(--ink);color:var(--paper)}',
+    '.offer-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--ink,#14110F);color:var(--paper,#FBF9F4);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;box-shadow:0 12px 28px rgba(20,17,15,.22);transition:background .3s,transform .3s}',
+    '.offer-btn:hover{background:var(--wine,#4A1420);transform:translateY(-1px)}',
+    '.offer-x{flex:none;width:26px;height:26px;border-radius:50%;background:var(--paper,#FBF9F4);border:1px solid var(--line,rgba(20,17,15,.18));color:var(--ink-2,#3A3532);font-size:11px;line-height:1;box-shadow:0 6px 16px rgba(20,17,15,.15)}',
+    '.offer-x:hover{background:var(--ink,#14110F);color:var(--paper,#FBF9F4)}',
     '.offer-err{margin-top:10px;font-size:12px;color:#B23A48}',
-    '.offer-card .done-btn{margin-top:18px;padding:12px 22px;border:1px solid var(--ink);font-size:10px;letter-spacing:.22em;text-transform:uppercase}',
-    '.offer-card .done-btn:hover{background:var(--ink);color:var(--paper)}',
-    '@media(max-width:700px){.offer-wrap{right:12px;bottom:104px}}'
+    '.offer-card .done-btn{margin-top:18px;padding:12px 22px;border:1px solid var(--ink,#14110F);background:transparent;color:var(--ink,#14110F);font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}',
+    '.offer-card .done-btn:hover{background:var(--ink,#14110F);color:var(--paper,#FBF9F4)}',
+    '@media(max-width:700px){.offer-wrap{right:12px;bottom:16px}body.mm-has-consent .offer-wrap{bottom:108px}}'
   ].join('\n');
   document.head.appendChild(style);
 
@@ -114,11 +128,15 @@
   // Scroll-based (not IntersectionObserver): fires reliably in every context,
   // and matches how the rest of this file watches the viewport.
   var buyBox = document.querySelector('.buy') || document.getElementById('addBtn');
+  var hasHero = !!document.querySelector('.hero');
   function pillCheck() {
-    if (!buyBox) return;
-    var r = buyBox.getBoundingClientRect();
-    var visible = r.top < window.innerHeight * 0.95 && r.bottom > 0;
-    wrapEl.classList.toggle('hide', visible);
+    var hideForHero = hasHero && window.scrollY < 160;
+    var hideForBuy = false;
+    if (buyBox) {
+      var r = buyBox.getBoundingClientRect();
+      hideForBuy = r.top < window.innerHeight * 0.95 && r.bottom > 0;
+    }
+    wrapEl.classList.toggle('hide', hideForHero || hideForBuy);
   }
   window.addEventListener('scroll', pillCheck, { passive: true });
   window.addEventListener('resize', pillCheck);

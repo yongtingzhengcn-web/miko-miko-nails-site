@@ -141,7 +141,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:12px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s var(--ease);z-index:200}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .announce{position:fixed;top:0;left:0;right:0;z-index:81;height:34px;background:var(--ink);color:rgba(251,249,244,.86);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:nowrap;overflow:hidden;padding:0 var(--pad);text-align:center}
-@media(max-width:700px){.announce{height:31px;font-size:9.5px;letter-spacing:.1em;gap:8px}.announce span + span::before{display:none}.announce span:nth-child(3){display:none}
+@media(max-width:700px){.announce{height:31px;font-size:9.5px;letter-spacing:.1em;gap:8px}.announce span + span::before{display:none}.announce span:nth-child(3){display:none}}
 
 @media(max-width:700px){.mast.mast{top:31px}}
 
@@ -347,7 +347,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   });
 
   var rail = document.getElementById('rail');
-  SETS.filter(function(s){ return s.slug !== set.slug; }).slice(0, 4).forEach(function(s){
+  var isHol = !!HOL_DROP[String(set.n)];
+  var HALLOWEEN_NUMS = {'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1,'08':1,'49':1,'50':1,'51':1};
+  var isHal = !!HALLOWEEN_NUMS[String(set.n)];
+  var related = SETS.filter(function(s){ return s.slug !== set.slug; }).sort(function(a, b){
+    function score(s){
+      if (isHol && HOL_DROP[String(s.n)]) return 0;
+      if (isHal && HALLOWEEN_NUMS[String(s.n)]) return 0;
+      if (!isHol && !isHal && s.cat === set.cat && !HALLOWEEN_NUMS[String(s.n)]) return 0;
+      if (HOL_DROP[String(s.n)]) return 1;
+      if (!HALLOWEEN_NUMS[String(s.n)]) return 2;
+      return 3;
+    }
+    return (score(a) - score(b)) || (parseInt(a.n, 10) - parseInt(b.n, 10));
+  }).slice(0, 4);
+  related.forEach(function(s){
     var a = document.createElement('a');
     a.className = 'rcard';
     a.href = MM.url(s.slug);

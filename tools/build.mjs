@@ -29,9 +29,13 @@ function loadSets() {
   return rows;
 }
 const SETS = loadSets();
-// Holiday capsule first: Christmas (23-27,30) + NYE (28,29,31) — the season drop leads the catalogue.
+// Holiday capsule first: Christmas (23-27,30) + NYE (28,29,31), then year-round sets, then Halloween sets last.
 const HOLIDAY_NUMS = new Set(['23','24','25','26','27','28','29','30','31']);
-SETS.sort((a,b) => (HOLIDAY_NUMS.has(b.n) - HOLIDAY_NUMS.has(a.n)) || (parseInt(a.n) - parseInt(b.n)));
+const HALLOWEEN_NUMS = new Set(['01','02','03','04','05','06','07','08','49','50','51']);
+SETS.sort((a,b) => {
+  const rank = (p) => HOLIDAY_NUMS.has(p.n) ? 0 : HALLOWEEN_NUMS.has(p.n) ? 2 : 1;
+  return (rank(a) - rank(b)) || (parseInt(a.n) - parseInt(b.n));
+});
 const money = (n) => '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const haystack = (p) => (p.name + ' ' + p.finish + ' ' + p.lede + ' ' + p.cat + ' ' + p.n + ' ' + p.slug).toLowerCase();
@@ -130,15 +134,16 @@ for (const page of PAGES) {
   html = html.replaceAll('index-v13-chanel.html#', '/#').replaceAll('index-v13-chanel.html', '/');
 
   // absolute asset + page paths (plain string replaces — no quote juggling)
-  html = html.replaceAll('src="assets/', 'src="/assets/');
+  html = html.replaceAll('src="assets/', 'src="/assets/').replaceAll('href="assets/', 'href="/assets/');
   for (const name of PAGES.map((p) => p.replace('index-v13-chanel.html', 'index.html'))) {
     const target = name === 'index.html' ? '/' : name === '404.html' ? '/404.html' : '/' + name.replace(/\.html$/, '');
     html = html.replaceAll(`href="${name}`, `href="${target}`);
   }
 
-  // server-rendered product links (SEO item 5) — no JS required to see or click the sets
+  // server-rendered product links (SEO item 5) — homepage shows the 9 holiday sets; /collection shows all 51
   if (out === 'index.html') {
-    html = html.replace('<ul class="sets" id="sets"></ul>', '<ul class="sets" id="sets">\n' + SETS.map(staticSet).join('\n') + '\n</ul>');
+    const holidaySets = SETS.filter((p) => HOLIDAY_NUMS.has(p.n));
+    html = html.replace('<ul class="sets" id="sets"></ul>', '<ul class="sets" id="sets">\n' + holidaySets.map(staticSet).join('\n') + '\n</ul>');
   }
   if (out === 'collection.html') {
     html = html.replace('<div class="grid" id="grid"></div>', '<div class="grid" id="grid">\n' + SETS.map(staticCard).join('\n') + '\n</div>');
@@ -169,7 +174,7 @@ for (const cat of CATEGORIES) {
   const sets = catSets(cat);
   let html = collectionTemplate;
   html = html.replaceAll('index-v13-chanel.html#', '/#').replaceAll('index-v13-chanel.html', '/');
-  html = html.replaceAll('src="assets/', 'src="/assets/');
+  html = html.replaceAll('src="assets/', 'src="/assets/').replaceAll('href="assets/', 'href="/assets/');
   for (const name of PAGES.map((p) => p.replace('index-v13-chanel.html', 'index.html'))) {
     const target = name === 'index.html' ? '/' : name === '404.html' ? '/404.html' : '/' + name.replace(/\.html$/, '');
     html = html.replaceAll(`href="${name}`, `href="${target}`);
@@ -264,7 +269,7 @@ writeFileSync(join(DIST, '_headers'), `/*
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://analytics.tiktok.com https://s.pinimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://*.tiktok.com https://www.facebook.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://open.er-api.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.tiktok.com https://www.facebook.com; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self' blob:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://analytics.tiktok.com https://s.pinimg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://*.tiktok.com https://www.facebook.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://open.er-api.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.tiktok.com https://www.facebook.com https://cloudflareinsights.com; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self' blob:; upgrade-insecure-requests
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
