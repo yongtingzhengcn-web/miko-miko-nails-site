@@ -64,7 +64,7 @@
   /* ---------- film lightbox ---------- */
   var filmBtns = document.querySelectorAll('[data-film]');
   if (filmBtns.length) {
-    var player = modal('<video src="/assets/media/brand-film.mp4?v=flow2026b" controls playsinline preload="none"></video>');
+    var player = modal('<video src="/assets/media/brand-film.mp4?v=flow60s" controls playsinline preload="none"></video>');
     var videoEl = player && document.querySelector('.mm-modal video');
     filmBtns.forEach(function (btn) {
       btn.addEventListener('click', function (e) {
