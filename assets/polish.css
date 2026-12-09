@@ -5,6 +5,10 @@
 
 ::selection{background:#4A1420;color:#FBF9F4}
 
+/* refined editorial typography & legibility */
+:root{--ink-3:#736B63}
+h1,h2,h3,.set .name,.rcard .meta,.card .meta{font-feature-settings:"liga" 1,"kern" 1}
+
 /* underline-slide on text links */
 .mast nav a,.mast .r a,footer ul a{position:relative;z-index:1}
 .mast nav a::after,.mast .r a::after,footer ul a::after{
@@ -17,9 +21,14 @@
   transform:scaleX(1);transform-origin:left;
 }
 
-/* gentle lift on product/set rows */
-.set{transition:background .4s var(--ease),box-shadow .4s var(--ease)}
-.set:hover{box-shadow:0 14px 30px -22px rgba(20,17,15,.28)}
+/* warm editorial photo unity + dual-image hover crossfade */
+.card .ph,.set .ph,.rcard .ph,.shot{position:relative;background:#F3EDE3}
+.card .ph img,.set .ph img,.rcard .ph img{filter:sepia(.04) contrast(1.02) saturate(.98)}
+.card .ph img.alt,.set .ph img.alt{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .55s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1);
+}
+.card:hover .ph img.alt,.set:hover .ph img.alt{opacity:1;transform:scale(1.03)}
 
 /* staggered reveal — delay set per-element by polish.js */
 .rv{transition-delay:var(--d,0ms)}
@@ -27,5 +36,5 @@
 @media (prefers-reduced-motion: reduce){
   .mast nav a::after,.mast .r a::after,footer ul a::after{transition:none}
   .rv{transition-delay:0ms!important}
-  .set{transition:background .4s}
+  .card .ph img.alt,.set .ph img.alt{transition:none}
 }

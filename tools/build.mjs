@@ -23,8 +23,10 @@ const SITE = process.env.SITE_URL || 'https://mikomikonails.com';
 function loadSets() {
   const src = readFileSync(join(ROOT, 'assets', 'sets.js'), 'utf8');
   const rows = [];
-  for (const m of src.matchAll(/[{]slug:'([^']+)',\s*cat:'([^']+)',\s*n:'([0-9]+)', name:'([^']+)', price:([0-9.]+), img:'([^']+)'(?:, images:\[[^\]]*\])?, finish:'([^']*)', lede:'([^']*)'/g)) {
-    rows.push({ slug: m[1], cat: m[2], n: m[3], name: m[4], price: parseFloat(m[5]), img: m[6], finish: m[7], lede: m[8] });
+  for (const m of src.matchAll(/[{]slug:'([^']+)',\s*cat:'([^']+)',\s*n:'([0-9]+)', name:'([^']+)', price:([0-9.]+), img:'([^']+)'(?:, images:\[([^\]]*)\])?, finish:'([^']*)', lede:'([^']*)'/g)) {
+    const imgs = (m[7] || '').match(/'([^']+)'/g)?.map(s => s.slice(1, -1)) || [];
+    const altImg = imgs[1] || '';
+    rows.push({ slug: m[1], cat: m[2], n: m[3], name: m[4], price: parseFloat(m[5]), img: m[6], altImg, finish: m[8], lede: m[9] });
   }
   return rows;
 }
@@ -58,10 +60,12 @@ function catMatch(cat, p) {
 function catSets(cat) { return SETS.filter((p) => catMatch(cat, p)); }
 
 function staticCard(p) {
-  return `<a class="card" href="/p/${p.slug}" data-cat="${p.cat}" data-hay="${esc(haystack(p))}">\n  <div class="ph"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async"><button class="add" type="button" data-slug="${p.slug}" data-name="${esc(p.name)}">Add</button></div>\n  <div class="meta"><span>${esc(p.name)}</span><span class="pr">${money(p.price)}</span></div>\n</a>`;
+  const alt = p.altImg ? `<img class="alt" src="${p.altImg}" alt="${esc(p.name)} — detail" loading="lazy" decoding="async">` : '';
+  return `<a class="card" href="/p/${p.slug}" data-cat="${p.cat}" data-hay="${esc(haystack(p))}">\n  <div class="ph"><img class="main" src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async">${alt}<button class="add" type="button" data-slug="${p.slug}" data-name="${esc(p.name)}">Add</button></div>\n  <div class="meta"><span>${esc(p.name)}</span><span class="pr">${money(p.price)}</span></div>\n</a>`;
 }
 function staticSet(p) {
-  return `<li class="set" data-slug="${p.slug}" data-name="${esc(p.name)}" data-hay="${esc(haystack(p))}">\n  <a class="ph" href="/p/${p.slug}" aria-label="${esc(p.name)}"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async"></a>\n  <a class="name" href="/p/${p.slug}">${esc(p.name)}<small>Set ${p.n} · ${esc(p.finish)}</small></a>\n  <span class="price">${money(p.price)}</span>\n  <button class="add" type="button" data-slug="${p.slug}" data-name="${esc(p.name)}">Add</button>\n</li>`;
+  const alt = p.altImg ? `<img class="alt" src="${p.altImg}" alt="${esc(p.name)} — detail" loading="lazy" decoding="async">` : '';
+  return `<li class="set" data-slug="${p.slug}" data-name="${esc(p.name)}" data-hay="${esc(haystack(p))}">\n  <div class="ph"><a href="/p/${p.slug}" aria-label="${esc(p.name)}"><img class="main" src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async">${alt}</a><button class="add" type="button" data-slug="${p.slug}" data-name="${esc(p.name)}">Add</button></div>\n  <div class="set-foot"><a class="name" href="/p/${p.slug}">${esc(p.name)}<small>Set ${p.n} · ${esc(p.finish)}</small></a><span class="price">${money(p.price)}</span></div>\n</li>`;
 }
 
 function metaFor(out) {
