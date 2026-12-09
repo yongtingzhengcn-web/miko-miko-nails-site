@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Miko Miko</title>
+<meta name="description" content="Autumn drop. The full catalogue — 51 hand-painted press-on sets, $26.99–$35.99. Buy two, the third is free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF9F4;--paper-2:#F2EEE6;--ink:#14110F;--ink-2:#3A3532;--ink-3:#8B837B;
+  --hair:rgba(20,17,15,.10);
+  --line:rgba(20,17,15,.18);--wine:#4A1420;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(24px,6vw,120px);--ease:cubic-bezier(.16,1,.3,1);
+}
+.mast{
+  position:fixed;top:34px;left:0;right:0;z-index:80;
+  background:rgba(251,249,244,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--hair);
+}
+.mast-in{
+  max-width:1320px;margin:0 auto;padding:18px var(--pad);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
+}
+.mast nav{display:flex;gap:26px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
+.mast nav a{transition:color .3s}
+.mast nav a:hover{color:var(--ink)}
+.wordmark{
+  font-family:var(--sans);font-weight:400;
+  font-size:clamp(17px,1.5vw,22px);letter-spacing:.62em;text-transform:uppercase;text-align:center;
+  padding-left:.62em;
+}
+.mast .r{display:flex;justify-content:flex-end;gap:20px;align-items:center;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
+.mast .r a{transition:color .3s}
+.mast .r a:hover{color:var(--ink)}
+.mast-tog{display:none;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+@media(max-width:899px){
+  .mast-in{grid-template-columns:1fr auto}
+  .mast nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--hair);padding:6px 0}
+  .mast.open nav{display:flex}
+  .mast nav a{padding:14px var(--pad);letter-spacing:.24em}
+  .mast-tog{display:block}
+}
+
+footer{border-top:1px solid var(--ink);padding:clamp(36px,5vw,56px) 0 30px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:820px){.foot-top{grid-template-columns:1fr 1fr}}
+.foot-brand p{margin-top:12px;font-size:12.5px;color:var(--ink-2);max-width:32ch;line-height:1.65}
+footer h4{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--ink-2)}
+footer ul a:hover{color:var(--ink)}
+.foot-bot{margin-top:30px;padding-top:18px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+.mast nav a,.mast .r a,.nav-links a:hover,.nav-r a:hover{color:var(--ink)}
+@media(min-width:900px){}
+
+.page{padding-block:clamp(108px,14vh,132px) clamp(48px,7vw,80px)}
+.eyebrow{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--ink-3)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.02em;margin-top:12px}
+.lede{margin-top:16px;max-width:46ch;color:var(--ink-2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(20px,3vw,32px);padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.chip em{font-style:normal;font-size:9px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.on em{color:rgba(251,249,244,.6)}
+.grid-empty{grid-column:1/-1;padding:40px 0;color:var(--ink-3);font-size:13px}
+.search{display:flex;align-items:center;gap:12px;margin-top:clamp(20px,3vw,28px);border:1px solid var(--line);padding:0 14px;background:var(--paper);transition:border-color .3s var(--ease)}
+.search:focus-within{border-color:var(--ink)}
+.search svg{flex:none;width:14px;height:14px;color:var(--ink-3)}
+.search input{flex:1;border:0;outline:0;background:transparent;padding:13px 0;font-family:var(--body);font-size:14px;letter-spacing:.02em;color:var(--ink);min-width:0}
+.search input::placeholder{color:var(--ink-3)}
+.search-count{flex:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px) clamp(10px,1.4vw,18px);margin-top:clamp(32px,5vw,52px)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card .ph{aspect-ratio:1;overflow:hidden;background:var(--paper-2);position:relative}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card .add{position:absolute;left:10px;bottom:10px;background:var(--paper);padding:8px 12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s var(--ease)}
+.card:hover .add,.card:focus-within .add{opacity:1;transform:none}
+@media(hover:none){.card .add{opacity:1;transform:none}}
+.card .meta{display:flex;justify-content:space-between;gap:8px;padding-top:9px;font-size:13px}
+.card .pr{color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:12px}
+.box{margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:end;padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--line)}
+@media(max-width:760px){.box{grid-template-columns:1fr}}
+.box h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.05}
+.box p{color:var(--ink-2);max-width:42ch}
+.box a.cta{display:inline-flex;margin-top:18px;padding:14px 22px;border:1px solid var(--ink);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.box a.cta:hover{background:var(--ink);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--paper);padding:12px 16px;font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:200}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.announce{position:fixed;top:0;left:0;right:0;z-index:81;height:34px;background:var(--ink);color:rgba(251,249,244,.86);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:nowrap;overflow:hidden;padding:0 var(--pad);text-align:center}
+@media(max-width:700px){.announce{height:31px;font-size:9.5px;letter-spacing:.1em;gap:8px}.announce span + span::before{display:none}.announce span:nth-child(3){display:none}
+
+@media(max-width:700px){.mast.mast{top:31px}}
+
+/* wordmark-narrow */
+@media(max-width:560px){.wordmark{font-size:13px;letter-spacing:.38em;padding-left:.38em;white-space:nowrap}}
+</style>
+<link rel="stylesheet" href="assets/polish.css">
+</head>
+<body>
+<div class="announce" role="status">
+  <span>Christmas &amp; New Year’s Eve capsule</span>
+  <span>Handmade to order</span>
+  <span>Ships tracked · US / UK / CA / AU · 15–20 days</span>
+</div>
+
+<header class="mast" id="nav">
+  <div class="mast-in">
+    <nav>
+      <a href="collection.html">Shop</a>
+      <a href="sizing.html">Size</a>
+      <a href="care.html">Care</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="wordmark" href="index-v13-chanel.html">Miko Miko</a>
+    <div class="r">
+      <a href="/bag">Bag (<span data-bag-count>0</span>)</a>
+      <button class="mast-tog" id="navTog" aria-label="Menu" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="eyebrow">The catalogue — 51 sets</div>
+  <h1>The sets.</h1>
+  <p class="lede">All 51 sets, $26.99–$35.99. Buy any two, the third is free.</p>
+  <label class="search" for="searchInput">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <input id="searchInput" type="search" placeholder="Search sets — name, finish, e.g. cat-eye, plaid, noir" autocomplete="off" spellcheck="false">
+    <span class="search-count" id="searchCount">51 sets</span>
+  </label>
+  <div class="filters" id="filters" role="tablist" aria-label="Filter sets"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="box" id="box">
+    <div>
+      <div class="eyebrow">Three-set box · Holiday capsule</div>
+      <h2>Buy two.<br>The third is free.</h2>
+    </div>
+    <div>
+      <p>Pick any three sets. The cheapest one drops off the total, and the box ships express, with a resin glue kit, at no extra charge.</p>
+      <a class="cta" href="box.html">Build the box →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="wordmark" href="index-v13-chanel.html" style="font-size:15px;letter-spacing:.5em">Miko Miko</a>
+        <p>Hand-painted press-on nails with a real salon gel finish. Made in a small studio, shipping to the US / UK / CA / AU.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="collection.html">All sets</a></li><li><a href="box.html">Build a 3-set box</a></li><li><a href="bag.html">Bag</a></li></ul>
+      </div>
+      <div>
+        <h4>Care</h4>
+        <ul><li><a href="care.html">Application</a></li><li><a href="care.html#remove">Removal</a></li><li><a href="sizing.html">Size guide</a></li></ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul><li><a href="about.html">About us</a></li><li><a href="https://www.instagram.com/mikomiko.nails/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@mikomikonails" target="_blank" rel="noopener">TikTok</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bot"><span>© 2026 Miko Miko</span><span class="footer-legal"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span><span>Ships from the studio · US / USD · 15–20 days</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script src="assets/sets.js"></script>
+<script src="assets/cart.js"></script>
+<script src="assets/currency.js"></script>
+<script src="assets/drawer.js"></script>
+<script src="assets/extras.js"></script>
+<script>
+(function(){
+  var grid = document.getElementById('grid');
+  var toast = document.getElementById('toast'), tt;
+  function ping(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 1400); }
+  var CATS = [
+    ['all', 'All sets'],
+    ['clean', 'Clean girl & nude'],
+    ['cat', 'Magnetic cat-eye'],
+    ['fairy', '3D fairy & Y2K'],
+    ['heritage', 'Heritage & plaid'],
+    ['season', 'Seasonal capsules']
+  ];
+  var filters = document.getElementById('filters');
+  var current = 'all';
+  var query = '';
+  var searchInput = document.getElementById('searchInput');
+  var searchCount = document.getElementById('searchCount');
+  var CAT_LABELS = { all: 'All sets', clean: 'Clean girl & nude', cat: 'Magnetic cat-eye', fairy: '3D fairy & Y2K', heritage: 'Heritage & plaid', season: 'Seasonal capsules' };
+
+  function matches(s){
+    if (!query) return true;
+    var hay = (s.name + ' ' + s.finish + ' ' + s.lede + ' ' + s.cat + ' ' + (CAT_LABELS[s.cat] || '') + ' ' + s.n + ' ' + s.slug).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+
+  // holiday capsule first — Christmas (23-27,30) + NYE (28,29,31)
+  var HOLIDAY_NUMS = {'23':1,'24':1,'25':1,'26':1,'27':1,'28':1,'29':1,'30':1,'31':1};
+  function holidaySorted(list){
+    return list.slice().sort(function(a,b){
+      return (HOLIDAY_NUMS[b.n] ? 1 : 0) - (HOLIDAY_NUMS[a.n] ? 1 : 0) || (parseInt(a.n,10) - parseInt(b.n,10));
+    });
+  }
+
+  function visible(){
+    var list = current === 'all' ? holidaySorted(window.MM_SETS) : holidaySorted(window.MM_SETS.filter(function(s){ return s.cat === current; }));
+    return list.filter(matches);
+  }
+
+  function wireAdd(){
+    grid.querySelectorAll('.add').forEach(function(btn){
+      if (btn.dataset.wired) return;
+      btn.dataset.wired = '1';
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var slug = btn.getAttribute('data-slug');
+        var name = btn.getAttribute('data-name') || '';
+        var size = MM.savedSize();
+        if (!size){ ping(name + ' — pick a size first'); return; }
+        MM.add(slug, size, 'Medium almond');
+        ping(name + ' — added, size ' + size);
+      });
+    });
+  }
+
+  function render(){
+    var staticCards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    if (staticCards.length){
+      // server-rendered grid — filter in place, never rebuild
+      var shown = 0;
+      staticCards.forEach(function(a){
+        var cat = a.getAttribute('data-cat');
+        var hay = a.getAttribute('data-hay') || '';
+        var ok = (current === 'all' || cat === current) && (!query || hay.indexOf(query) !== -1);
+        a.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (searchCount) searchCount.textContent = shown + (shown === 1 ? ' set' : ' sets');
+      var empty = grid.querySelector('.grid-empty');
+      if (!shown){
+        if (!empty){
+          empty = document.createElement('p');
+          empty.className = 'grid-empty';
+          grid.appendChild(empty);
+        }
+        empty.textContent = query ? 'No sets match “' + query + '”. Try a name or finish, e.g. “cat-eye”.' : 'Nothing in this capsule right now.';
+      } else if (empty){
+        empty.remove();
+      }
+      wireAdd();
+      return;
+    }
+    // JS fallback (static list missing)
+    grid.innerHTML = '';
+    var list = visible();
+    if (searchCount) searchCount.textContent = list.length + (list.length === 1 ? ' set' : ' sets');
+    if (!list.length){
+      var e = document.createElement('p');
+      e.className = 'grid-empty';
+      e.textContent = query ? 'No sets match “' + query + '”. Try a name or finish, e.g. “cat-eye”.' : 'Nothing in this capsule right now.';
+      grid.appendChild(e);
+      return;
+    }
+    list.forEach(function(s){ grid.appendChild(card(s)); });
+    wireAdd();
+  }
+
+  if (searchInput) searchInput.addEventListener('input', function(){
+    query = searchInput.value.trim().toLowerCase();
+    render();
+  });
+
+  function count(c){ return c === 'all' ? window.MM_SETS.length : window.MM_SETS.filter(function(s){ return s.cat === c; }).length; }
+
+  function card(s){
+    var a = document.createElement('a');
+    a.className = 'card';
+    a.href = MM.url(s.slug);
+    a.setAttribute('data-cat', s.cat);
+    a.setAttribute('data-hay', (s.name + ' ' + s.finish + ' ' + s.lede + ' ' + s.cat + ' ' + s.n + ' ' + s.slug).toLowerCase());
+    a.innerHTML = '<div class="ph"><img src="'+s.img+'" alt="'+s.name+'" loading="lazy" decoding="async"><button class="add" type="button" data-slug="'+s.slug+'" data-name="'+s.name+'">Add</button></div><div class="meta"><span>'+s.name+'</span><span class="pr">'+MM.money(s.price)+'</span></div>';
+    return a;
+  }
+
+  CATS.forEach(function(pair){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (pair[0] === current ? ' on' : '');
+    b.dataset.cat = pair[0];
+    b.innerHTML = pair[1] + ' <em>' + count(pair[0]) + '</em>';
+    b.addEventListener('click', function(){
+      current = pair[0];
+      [].forEach.call(filters.children, function(c){ c.classList.toggle('on', c === b); });
+      render();
+    });
+    filters.appendChild(b);
+  });
+
+  render();
+})();
+</script>
+<script src="assets/polish.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "parameters": {
+    "prompt": "Top-down product photograph of five hand-painted press-on nail tips in glossy deep burgundy, one with a small pearl charm, arranged in a neat row on soft ivory silk, soft diffused studio light, luxury cosmetics still life, minimal, no text",
+    "negative_prompt": "",
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "seed": 11,
+    "uncond_skip_layers": [
+      22
+    ],
+    "slg_layers": [],
+    "slg_scale": 0.0,
+    "slg_start": 0.0,
+    "slg_stop": 1.0,
+    "max_sequence_length": 4096,
+    "sigmas": [],
+    "step_guidance": [],
+    "step_lora": [],
+    "turbo": true,
+    "cfg": 3.0
+  },
+  "timings": {
+    "encode_s": 1.09,
+    "prompts_encoded": 2,
+    "denoise_s": 72.65,
+    "decode_s": 1.98,
+    "total_s": 75.71,
+    "prompt_tokens": 61,
+    "mlx_peak_memory_gb": 9.32
+  },
+  "precise": false,
+  "dit_quant": "bf16",
+  "te_quant": "bf16",
+  "loras": [
+    {
+      "file": "moss_sft_destripe_top64_bf16.safetensors",
+      "strength": 1.5
+    },
+    {
+      "file": "turbo_student.safetensors",
+      "strength": 1.0
+    }
+  ]
+}

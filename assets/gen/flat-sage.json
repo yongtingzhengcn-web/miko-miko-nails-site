@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "parameters": {
+    "prompt": "Top-down product photograph of five press-on nail tips in muted sage green gloss, arranged in a row on pale ivory silk, soft diffused studio light, luxury nail still life, minimal, no text",
+    "negative_prompt": "",
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "seed": 204,
+    "uncond_skip_layers": [
+      22
+    ],
+    "slg_layers": [],
+    "slg_scale": 0.0,
+    "slg_start": 0.0,
+    "slg_stop": 1.0,
+    "max_sequence_length": 4096,
+    "sigmas": [],
+    "step_guidance": [],
+    "step_lora": [],
+    "turbo": true,
+    "cfg": 3.0
+  },
+  "timings": {
+    "encode_s": 2.51,
+    "prompts_encoded": 6,
+    "denoise_s": 74.88,
+    "decode_s": 2.03,
+    "total_s": 312.63,
+    "prompt_tokens": 50,
+    "mlx_peak_memory_gb": 9.32
+  },
+  "precise": false,
+  "dit_quant": "bf16",
+  "te_quant": "bf16",
+  "loras": [
+    {
+      "file": "moss_sft_destripe_top64_bf16.safetensors",
+      "strength": 1.5
+    },
+    {
+      "file": "turbo_student.safetensors",
+      "strength": 1.0
+    }
+  ]
+}

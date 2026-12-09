@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid — Miko Miko</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF9F4;--ink:#14110F;--ink-2:#3A3532;--ink-3:#8B837B;--hair:rgba(20,17,15,.10);--wine:#4A1420;
+  --line:rgba(20,17,15,.18);--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;--pad:clamp(24px,6vw,120px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12vh var(--pad) 48px;max-width:720px}
+.eyebrow{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,7vw,72px);line-height:1;margin-top:12px}
+h1 em{font-style:italic;color:var(--wine)}
+p{margin-top:18px;max-width:42ch;color:var(--ink-2);font-size:16px;line-height:1.65}
+a{color:inherit}
+.cta{display:inline-flex;margin-top:28px;padding:14px 22px;border:1px solid var(--ink);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .35s,color .35s}
+.cta:hover{background:var(--ink);color:var(--paper)}
+.receipt{margin-top:30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0;font-size:13px;max-width:420px}
+.receipt div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.receipt span:first-child{color:var(--ink-3);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding-top:3px}
+.receipt .total{border-top:1px solid var(--hair);margin-top:8px;padding-top:10px;font-size:15px}
+.foot{border-top:1px solid var(--ink);padding:18px var(--pad);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<link rel="stylesheet" href="assets/polish.css">
+</head>
+<body>
+<main>
+  <div class="eyebrow" id="eyebrow">Order</div>
+  <h1 id="head">Paid.</h1>
+  <p id="note">Stripe has the card. The studio ships in 15–20 days. A receipt is in your email.</p>
+  <div class="receipt" id="receipt" hidden>
+    <div><span>Sets</span><span id="rSets"></span></div>
+    <div class="total"><span>Charged</span><span id="rTotal"></span></div>
+    <div><span>Reference</span><span id="rRef"></span></div>
+  </div>
+  <a class="cta" href="/collection">Back to the drop →</a>
+</main>
+<footer class="foot"><span>© 2026 Miko Miko</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></footer>
+<script>
+try { localStorage.removeItem('mm-bag'); } catch (e) {}
+
+var id = new URLSearchParams(location.search).get('session_id');
+var note = document.getElementById('note');
+
+function money(v){ return '$' + Number(v).toFixed(2); }
+
+if (!id) {
+  note.textContent = 'No session reference in the link. If the card was charged, the receipt from Stripe is your proof of purchase.';
+} else {
+  fetch('/api/order?session_id=' + encodeURIComponent(id))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d.error) throw new Error(d.error);
+      if (d.paid) {
+        document.getElementById('eyebrow').textContent = 'Order confirmed';
+        document.getElementById('head').innerHTML = 'Paid<em>.</em>';
+        note.textContent = 'The studio ships in 15–20 days. The receipt is in your email'
+          + (d.email ? ' (' + d.email + ')' : '') + '.';
+      } else if (d.status === 'unpaid') {
+        document.getElementById('eyebrow').textContent = 'Pending';
+        document.getElementById('head').innerHTML = 'Waiting on the bank<em>.</em>';
+        note.textContent = 'Stripe has not confirmed the payment yet. This usually clears in a minute — refresh, or check the receipt in your email.';
+      } else {
+        document.getElementById('eyebrow').textContent = 'Order';
+        document.getElementById('head').innerHTML = 'Nothing to charge<em>.</em>';
+      }
+      if (d.paid || d.status === 'unpaid') {
+        document.getElementById('receipt').hidden = false;
+        document.getElementById('rSets').textContent = d.sets ? d.sets + (d.sets === 1 ? ' set' : ' sets') : '—';
+        document.getElementById('rTotal').textContent = money(d.total) + ' ' + d.currency;
+        document.getElementById('rRef').textContent = d.ref || id.slice(0, 20) + '…';
+      }
+    })
+    .catch(function (e) {
+      document.getElementById('eyebrow').textContent = 'Order';
+      document.getElementById('head').innerHTML = 'Check the <em>inbox.</em>';
+      note.textContent = 'Payment reference ' + id.slice(0, 18) + '… — the studio ships in 15–20 days. '
+        + 'If the receipt does not arrive, write to support@mikomikonails.com.';
+    });
+}
+</script>
+<script src="assets/polish.js"></script>
+</body>
+</html>

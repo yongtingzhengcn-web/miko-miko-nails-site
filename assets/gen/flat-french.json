@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "parameters": {
+    "prompt": "Top-down product photograph of five hand-painted press-on nail tips with a fine ivory french tip on a sheer nude base, arranged in a neat row on pale warm stone, soft daylight, luxury cosmetics still life, minimal, no text",
+    "negative_prompt": "",
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "seed": 102,
+    "uncond_skip_layers": [
+      22
+    ],
+    "slg_layers": [],
+    "slg_scale": 0.0,
+    "slg_start": 0.0,
+    "slg_stop": 1.0,
+    "max_sequence_length": 4096,
+    "sigmas": [],
+    "step_guidance": [],
+    "step_lora": [],
+    "turbo": true,
+    "cfg": 3.0
+  },
+  "timings": {
+    "encode_s": 4.19,
+    "prompts_encoded": 7,
+    "denoise_s": 97.78,
+    "decode_s": 1.89,
+    "total_s": 258.41,
+    "prompt_tokens": 57,
+    "mlx_peak_memory_gb": 8.99
+  },
+  "precise": false,
+  "dit_quant": "bf16",
+  "te_quant": "bf16",
+  "loras": [
+    {
+      "file": "moss_sft_destripe_top64_bf16.safetensors",
+      "strength": 1.5
+    },
+    {
+      "file": "turbo_student.safetensors",
+      "strength": 1.0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "parameters": {
+    "prompt": "Wide still life photograph of ten press-on nail tips arranged in a graded row from ivory to deep burgundy on a pale plaster surface, raking afternoon sunlight, long soft shadows, luxury cosmetics editorial, minimal, no text",
+    "negative_prompt": "",
+    "width": 1024,
+    "height": 640,
+    "steps": 50,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "seed": 106,
+    "uncond_skip_layers": [
+      22
+    ],
+    "slg_layers": [],
+    "slg_scale": 0.0,
+    "slg_start": 0.0,
+    "slg_stop": 1.0,
+    "max_sequence_length": 4096,
+    "sigmas": [],
+    "step_guidance": [],
+    "step_lora": [],
+    "turbo": true,
+    "cfg": 3.0
+  },
+  "timings": {
+    "encode_s": 4.19,
+    "prompts_encoded": 7,
+    "denoise_s": 49.35,
+    "decode_s": 0.92,
+    "total_s": 558.33,
+    "prompt_tokens": 54,
+    "mlx_peak_memory_gb": 9.47
+  },
+  "precise": false,
+  "dit_quant": "bf16",
+  "te_quant": "bf16",
+  "loras": [
+    {
+      "file": "moss_sft_destripe_top64_bf16.safetensors",
+      "strength": 1.5
+    },
+    {
+      "file": "turbo_student.safetensors",
+      "strength": 1.0
+    }
+  ]
+}

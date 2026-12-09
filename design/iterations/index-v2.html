@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miko Miko — Hand-Painted Press-On Nails</title>
+<meta name="description" content="Five layers of real salon builder gel, hand-painted by certified artists. Ten minutes to wear. Three weeks to keep. Zero damage when you peel them off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MIKO MIKO — v2  "Editorial Atelier"
+   Palette: paper / ink / wine.  No gradients. No shadows. No emoji.
+   ============================================================ */
+
+:root{
+  --paper:#F6F3EE;
+  --paper-2:#EFEAE2;
+  --ink:#141110;
+  --ink-soft:#3A3330;
+  --muted:#6E6660;
+  --faint:#A9A099;
+  --rule:#D8D1C6;
+  --rule-dark:#2A2523;
+  --wine:#6E1F31;
+  --cream:#F6F3EE;
+
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+
+  --pad:clamp(20px,5vw,64px);
+  --max:1440px;
+  --nav:64px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  font-weight:400;
+  line-height:1.6;
+  letter-spacing:-0.005em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--wine);outline-offset:3px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------- type primitives ---------- */
+.eyebrow{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.display{
+  font-family:var(--serif);
+  font-weight:400;
+  line-height:.94;
+  letter-spacing:-.025em;
+}
+.h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(34px,5.4vw,64px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+}
+.h2 em{font-style:italic}
+.lede{
+  font-size:clamp(15px,1.4vw,17px);
+  line-height:1.65;
+  color:var(--ink-soft);
+  max-width:52ch;
+}
+.rule{height:1px;background:var(--rule);border:0}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  height:52px;
+  padding:0 30px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  border-radius:0;
+  transition:background .25s ease,color .25s ease;
+}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper)}
+.btn--cream{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn--cream:hover{background:transparent;color:var(--cream)}
+.btn--block{width:100%}
+
+/* ---------- announcement ---------- */
+.ann{
+  background:var(--ink);
+  color:var(--paper);
+  text-align:center;
+  padding:9px var(--pad);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:400;
+}
+.ann b{font-weight:600}
+@media(max-width:560px){
+  .ann{padding:8px 12px;font-size:9px;letter-spacing:.1em}
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:90;
+  background:rgba(246,243,238,.88);
+  backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--rule);
+}
+.nav-in{
+  height:var(--nav);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.brand span{color:var(--wine)}
+.nav-links{display:none;gap:32px}
+.nav-links a{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding:6px 0;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--ink);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-tools{display:flex;align-items:center;gap:18px}
+.nav-tools button,.nav-tools a{
+  font-size:10.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  transition:color .2s;
+}
+.nav-tools button:hover,.nav-tools a:hover{color:var(--ink)}
+.bag-count{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--wine);
+  margin-left:2px;
+}
+.burger{display:flex;flex-direction:column;gap:4px;padding:6px}
+.burger i{display:block;width:18px;height:1.5px;background:var(--ink);transition:transform .3s,opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+.drawer{
+  position:fixed;
+  inset:var(--nav) 0 auto 0;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  padding:8px var(--pad) 28px;
+  z-index:89;
+  transform:translateY(-8px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.drawer[data-open="true"]{opacity:1;transform:translateY(0);pointer-events:auto}
+.drawer a{
+  display:block;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:22px;
+  font-family:var(--serif);
+  letter-spacing:-.01em;
+}
+
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .burger{display:none}
+  .drawer{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:1px solid var(--rule);padding-block:clamp(36px,6vw,72px)}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(28px,4vw,56px);
+  align-items:end;
+}
+@media(min-width:780px){
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:clamp(36px,4.6vw,72px)}
+  .hero h1{font-size:clamp(46px,6.1vw,94px)}
+  .hero-media{width:100%;max-height:none;aspect-ratio:4/5}
+}
+.hero-copy{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,28px)}
+.hero-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-kicker .dot{width:5px;height:5px;background:var(--wine);border-radius:50%}
+.hero h1{
+  font-size:clamp(46px,8.4vw,116px);
+  letter-spacing:-.035em;
+}
+.hero h1 em{
+  font-style:italic;
+  display:inline-block;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.hero-note{font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+
+.hero-media{
+  position:relative;
+  background:var(--paper-2);
+  overflow:hidden;
+  aspect-ratio:4/5;
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.015);
+  transition:transform 1.2s cubic-bezier(.2,.6,.2,1);
+}
+.hero-media:hover img{transform:scale(1.05)}
+.hero-tag{
+  position:absolute;
+  top:0;left:0;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:9.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:7px 12px;
+}
+.hero-cap{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding-top:10px;
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-cap .num{font-family:var(--mono);color:var(--faint)}
+
+/* ---------- spec strip ---------- */
+.specs{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  border-bottom:1px solid var(--rule);
+}
+.spec{
+  padding:22px 0 22px 0;
+  border-top:1px solid var(--rule);
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.spec:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.spec:nth-child(even){padding-left:16px}
+.spec b{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:26px;
+  line-height:1;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+}
+.spec span{
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  line-height:1.3;
+}
+@media(min-width:820px){
+  .specs{grid-template-columns:repeat(4,1fr)}
+  .spec{padding:26px 20px;border-right:1px solid var(--rule)}
+  .spec:first-child{padding-left:0}
+  .spec:last-child{border-right:0;padding-right:0}
+  .spec:nth-child(odd){padding-right:20px}
+  .spec:nth-child(even){padding-left:20px}
+}
+
+/* ---------- ticker ---------- */
+.ticker{
+  overflow:hidden;
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:11px 0;
+  user-select:none;
+}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  animation:marquee 46s linear infinite;
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.ticker span{
+  font-size:10.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding:0 26px;
+  white-space:nowrap;
+}
+.ticker i{color:var(--wine);font-style:normal}
+
+/* ---------- section shell ---------- */
+.section{padding-block:clamp(56px,8vw,112px)}
+.section--tight{padding-block:clamp(40px,5vw,64px)}
+.sec-head{
+  display:grid;
+  gap:18px;
+  margin-bottom:clamp(28px,4vw,48px);
+  align-items:end;
+}
+.sec-head .right{display:flex;flex-direction:column;gap:14px}
+@media(min-width:860px){
+  .sec-head{grid-template-columns:1.05fr .95fr;gap:48px}
+  .sec-head .right{align-items:flex-start}
+}
+.sec-index{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--faint);
+  letter-spacing:.1em;
+  display:block;
+  margin-bottom:10px;
+}
+
+/* ---------- product grid ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:clamp(14px,2vw,26px) clamp(10px,1.4vw,18px);
+}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;cursor:pointer}
+.card-ph{
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  background:var(--paper-2);
+}
+.card-ph img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .9s cubic-bezier(.2,.6,.2,1);
+}
+.card:hover .card-ph img{transform:scale(1.045)}
+.tag{
+  position:absolute;top:0;left:0;
+  font-size:9px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  padding:6px 10px;
+  background:var(--paper);
+  color:var(--ink);
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.tag--wine{background:var(--wine);color:var(--paper);border:0}
+.card-body{padding-top:12px;display:grid;gap:3px}
+.card-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card-name{
+  font-family:var(--serif);
+  font-size:clamp(16px,1.6vw,19px);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  min-width:0;
+}
+.card-price{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+@media(max-width:520px){
+  .card-name{font-size:15.5px}
+  .card-row{gap:6px}
+  .card-price{font-size:10.5px}
+}
+.card-meta{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.card-add{
+  margin-top:9px;
+  font-size:9.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding-bottom:2px;
+  border-bottom:1px solid var(--rule);
+  transition:border-color .25s,color .25s;
+}
+.card-add::after{content:'→';font-size:11px;transition:transform .25s}
+.card:hover .card-add{border-color:var(--ink);color:var(--ink)}
+.card:hover .card-add::after{transform:translateX(3px)}
+
+/* ---------- dark band ---------- */
+.dark{background:var(--ink);color:var(--cream)}
+.dark .eyebrow{color:#A79E96}
+.dark .h2{color:var(--cream)}
+.dark .lede{color:#C9C2BA}
+.dark .sec-index{color:#6B635D}
+
+.vs{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  border-top:1px solid var(--rule-dark);
+  margin-top:clamp(24px,3vw,40px);
+}
+.vs-col{padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule-dark)}
+@media(min-width:800px){
+  .vs{grid-template-columns:1fr 1fr}
+  .vs-col{padding:clamp(30px,3.4vw,44px) clamp(28px,3vw,44px)}
+  .vs-col:first-child{border-right:1px solid var(--rule-dark);padding-left:0}
+  .vs-col:last-child{padding-right:0}
+}
+.vs-col h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(21px,2.2vw,26px);
+  letter-spacing:-.01em;
+  margin-bottom:6px;
+}
+.vs-col .vs-sub{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:#8E857E;margin-bottom:22px;
+}
+.vs-list{list-style:none;display:grid;gap:16px}
+.vs-list li{
+  display:grid;
+  grid-template-columns:20px 1fr;
+  gap:12px;
+  font-size:14px;
+  line-height:1.5;
+  color:#D3CCC4;
+}
+.vs-list svg{width:16px;height:16px;margin-top:3px;stroke:#8E857E;fill:none;stroke-width:1.4}
+.vs-list .ok svg{stroke:#C7B9A6}
+.vs-num{font-family:var(--mono);font-size:11px;color:#7A726C;letter-spacing:.05em;padding-top:2px}
+
+/* ---------- split feature ---------- */
+.split{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(24px,4vw,56px);
+  align-items:center;
+}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split-media{
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  background:var(--paper-2);
+}
+.split-media img{width:100%;height:100%;object-fit:cover}
+.split-copy{display:flex;flex-direction:column;gap:20px;max-width:52ch}
+.feat-list{list-style:none;display:grid;gap:0;margin-top:6px}
+.feat-list li{
+  display:grid;
+  grid-template-columns:34px 1fr;
+  gap:14px;
+  padding:16px 0;
+  border-top:1px solid var(--rule);
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink-soft);
+}
+.feat-list li:last-child{border-bottom:1px solid var(--rule)}
+.feat-list b{display:block;font-weight:600;color:var(--ink);font-size:13px;letter-spacing:.01em;margin-bottom:2px}
+.feat-list .n{font-family:var(--mono);font-size:10.5px;color:var(--faint);padding-top:2px}
+
+/* ---------- sizing ---------- */
+.sizing-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px)}
+@media(min-width:900px){.sizing-grid{grid-template-columns:1fr 1.1fr;align-items:start}}
+.sizing-form{display:flex;flex-direction:column;gap:22px}
+.finger-row{
+  display:grid;
+  grid-template-columns:56px 1fr 72px;
+  align-items:center;
+  gap:14px;
+  padding:13px 0;
+  border-top:1px solid var(--rule);
+}
+.finger-row:last-of-type{border-bottom:1px solid var(--rule)}
+.finger-row label{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+.finger-row .bar{
+  height:2px;background:var(--rule);position:relative;overflow:hidden;
+}
+.finger-row .bar i{position:absolute;inset:0 auto 0 0;background:var(--wine);width:0;transition:width .35s ease}
+.finger-row input{
+  width:100%;
+  height:38px;
+  border:1px solid var(--rule);
+  background:transparent;
+  text-align:center;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--ink);
+  border-radius:0;
+  -moz-appearance:textfield;
+}
+.finger-row input::-webkit-outer-spin-button,
+.finger-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.finger-row input:focus{border-color:var(--ink);outline:none}
+.result{
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  padding:clamp(22px,3vw,32px);
+  display:grid;
+  gap:16px;
+  height:100%;
+}
+.result-size{
+  font-family:var(--serif);
+  font-size:clamp(40px,6vw,64px);
+  line-height:1;
+  letter-spacing:-.03em;
+}
+.result-size small{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.result-map{display:grid;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.result-map div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--rule);padding-bottom:6px}
+.result-note{font-size:11.5px;line-height:1.6;color:var(--muted)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--rule)}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{
+  padding:clamp(24px,3vw,34px) 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  gap:12px;
+  align-content:start;
+}
+@media(min-width:820px){
+  .step{padding:clamp(28px,3vw,38px) clamp(22px,2.4vw,36px)}
+  .step+.step{border-left:1px solid var(--rule)}
+  .step:first-child{padding-left:0}
+  .step:last-child{padding-right:0}
+}
+.step-n{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(40px,4.6vw,58px);
+  line-height:1;
+  color:var(--faint);
+  letter-spacing:-.02em;
+}
+.step h3{font-size:15px;font-weight:600;letter-spacing:.01em}
+.step p{font-size:13.5px;line-height:1.62;color:var(--muted)}
+.step p b{color:var(--ink);font-weight:500}
+
+/* ---------- quotes ---------- */
+.quotes{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--rule)}
+@media(min-width:820px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{
+  padding:clamp(26px,3vw,38px) 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  gap:18px;
+  align-content:start;
+}
+@media(min-width:820px){
+  .quote{padding:clamp(30px,3.4vw,42px) clamp(22px,2.4vw,38px)}
+  .quote+.quote{border-left:1px solid var(--rule)}
+  .quote:first-child{padding-left:0}
+  .quote:last-child{padding-right:0}
+}
+.quote-marks{
+  font-family:var(--serif);
+  font-size:56px;
+  line-height:.55;
+  color:var(--rule);
+  display:block;
+  height:22px;
+  user-select:none;
+}
+.quote p{
+  font-family:var(--serif);
+  font-size:clamp(17px,1.85vw,20px);
+  line-height:1.45;
+  letter-spacing:-.005em;
+  color:var(--ink);
+}
+.quote footer{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  display:flex;flex-direction:column;gap:3px;
+}
+.quote footer b{font-weight:500;color:var(--ink-soft);letter-spacing:.14em}
+
+/* ---------- gallery strip ---------- */
+.strip{
+  display:flex;
+  gap:clamp(10px,1.2vw,16px);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:6px;
+  scrollbar-width:thin;
+}
+.strip::-webkit-scrollbar{height:3px}
+.strip::-webkit-scrollbar-thumb{background:var(--rule)}
+.strip-item{
+  flex:0 0 clamp(180px,24vw,260px);
+  scroll-snap-align:start;
+}
+.strip-item .ph{aspect-ratio:3/4;overflow:hidden;background:var(--paper-2)}
+.strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+.strip-item:hover img{transform:scale(1.04)}
+.strip-item figcaption{
+  padding-top:9px;display:flex;justify-content:space-between;gap:8px;
+  font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ---------- faq ---------- */
+.faq{max-width:900px}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq summary{
+  list-style:none;
+  cursor:pointer;
+  padding:20px 0;
+  display:grid;
+  grid-template-columns:1fr 20px;
+  gap:16px;
+  align-items:center;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:-.005em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .sign{position:relative;width:12px;height:12px;justify-self:end}
+.faq summary .sign::before,
+.faq summary .sign::after{
+  content:'';position:absolute;background:var(--ink);transition:transform .3s,opacity .3s;
+}
+.faq summary .sign::before{left:0;right:0;top:5.5px;height:1px}
+.faq summary .sign::after{top:0;bottom:0;left:5.5px;width:1px}
+.faq details[open] summary .sign::after{transform:rotate(90deg);opacity:0}
+.faq p{
+  padding:0 40px 22px 0;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+/* ---------- newsletter ---------- */
+.news{
+  background:var(--paper-2);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding-block:clamp(48px,6vw,88px);
+}
+.news-in{display:grid;gap:clamp(24px,3vw,44px)}
+@media(min-width:860px){.news-in{grid-template-columns:1fr 1fr;align-items:end}}
+.news-form{display:grid;gap:10px}
+.news-field{display:flex;border-bottom:1px solid var(--ink)}
+.news-field input{
+  flex:1;
+  border:0;
+  background:transparent;
+  padding:16px 0;
+  font-size:15px;
+  color:var(--ink);
+  border-radius:0;
+}
+.news-field input::placeholder{color:var(--faint)}
+.news-field input:focus{outline:none}
+.news-field button{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  padding:0 4px 0 20px;white-space:nowrap;
+}
+.news-fine{font-size:10.5px;color:var(--faint);letter-spacing:.03em}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:var(--cream);padding-block:clamp(44px,5vw,72px) 28px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,48px)}
+@media(min-width:860px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.foot-brand .brand{color:var(--cream);margin-bottom:14px;display:inline-block}
+.foot-brand p{font-size:13px;line-height:1.65;color:#9A928B;max-width:30ch}
+.foot-col h4{
+  font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:#8E857E;margin-bottom:14px;
+}
+.foot-col a{display:block;padding:5px 0;font-size:13px;color:#C4BCB4;transition:color .2s}
+.foot-col a:hover{color:var(--cream)}
+.foot-bottom{
+  margin-top:clamp(36px,4vw,56px);
+  padding-top:20px;
+  border-top:1px solid var(--rule-dark);
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  font-size:10.5px;letter-spacing:.06em;color:#7A726C;
+}
+.foot-bottom .links{display:flex;gap:20px}
+.foot-bottom a:hover{color:var(--cream)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* toast */
+.toast{
+  position:fixed;
+  left:50%;bottom:28px;
+  transform:translate(-50%,20px);
+  background:var(--ink);color:var(--paper);
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:13px 22px;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;
+  z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="ann">Halloween drop — limited run &nbsp;·&nbsp; buy 2 get 1 free &nbsp;·&nbsp; free express over <b>$50</b></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">Miko <span>Miko</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#drop">The Drop</a>
+      <a href="#craft">Craft</a>
+      <a href="#sizing">Sizing</a>
+      <a href="#apply">How To</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-tools">
+      <a href="#drop">Search</a>
+      <a href="#" id="bagLink">Bag<span class="bag-count" id="bagCount">0</span></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-open="false">
+  <a href="#drop">The Drop</a>
+  <a href="#craft">Craft</a>
+  <a href="#sizing">Sizing</a>
+  <a href="#apply">How To</a>
+  <a href="#faq">FAQ</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="dot"></span>
+          <span class="eyebrow">Hand-painted · Salon gel · Ships in 48h</span>
+        </div>
+        <h1 class="display">Press-on nails<br>that don't <em>look</em><br>press-on.</h1>
+        <p class="lede">Five layers of real builder gel, hand-painted by certified artists. Ten minutes to wear, three weeks to keep, zero damage when you peel them off.</p>
+        <div class="hero-actions">
+          <a href="#drop" class="btn">Shop the drop</a>
+          <a href="#sizing" class="btn btn--ghost">Find your size</a>
+        </div>
+        <p class="hero-note">Free sizing kit with every first order — $3.99 back as credit.</p>
+      </div>
+
+      <div>
+        <figure class="hero-media">
+          <span class="hero-tag">Halloween · Limited</span>
+          <img src="assets/products/gothic-rose-noir.png" alt="Gothic Blood Rose Noir hand-painted press-on nails" width="800" height="1000" fetchpriority="high">
+        </figure>
+        <figcaption class="hero-cap">
+          <span>Gothic Blood Rose Noir</span>
+          <span class="num">01 / 11</span>
+        </figcaption>
+      </div>
+    </div>
+
+    <div class="specs" style="margin-top:clamp(32px,4vw,56px)">
+      <div class="spec"><b>5</b><span>layers of<br>builder gel</span></div>
+      <div class="spec"><b>10<span style="font-family:var(--sans);font-size:12px;letter-spacing:.1em"> MIN</span></b><span>to put<br>them on</span></div>
+      <div class="spec"><b>3<span style="font-family:var(--sans);font-size:12px;letter-spacing:.1em"> WK</span></b><span>of solid<br>wear</span></div>
+      <div class="spec"><b>5&times;</b><span>reusable<br>per set</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Hand-painted, never printed <i>✦</i></span>
+    <span>Salon builder gel <i>✦</i></span>
+    <span>Zero drill damage <i>✦</i></span>
+    <span>Reusable five times <i>✦</i></span>
+    <span>Ships worldwide in 48h <i>✦</i></span>
+    <span>Perfect fit guarantee <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ================= THE DROP ================= -->
+<section class="section" id="drop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-index">01 — Collection</span>
+        <h2 class="h2">The drop.<br><em>Eleven sets, no restocks.</em></h2>
+      </div>
+      <div class="right">
+        <p class="lede">Each set is painted in small batches. When a design sells out, it doesn't come back — the next drop starts from a blank nail.</p>
+        <a href="#" class="card-add" style="border:0;border-bottom:1px solid var(--rule)">View all 11 sets</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- card template -->
+      <article class="card rv" data-name="Gothic Blood Rose Noir" data-price="32.99">
+        <div class="card-ph">
+          <span class="tag tag--wine">Halloween</span>
+          <img src="assets/products/gothic-rose-noir.png" alt="Gothic Blood Rose Noir" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-row"><h3 class="card-name">Gothic Blood Rose</h3><span class="card-price">$32.99</span></div>
+          <p class="card-meta">Almond · Medium</p>
+          <button class="card-add" type="button">Add to bag</button>
+        </div>
+      </article>
+
+      <article class="card rv" data-name="Burgundy Halloween Cat-Eye" data-price="30.99">
+        <div class="card-ph">
+          <span class="tag tag--wine">Halloween</span>
+          <img src="assets/products/burgundy-halloween-cateye.png" alt="Burgundy Halloween Cat-Eye" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-row"><h3 class="card-name">Burgundy Cat-Eye</h3><span class="card-price">$30.99</span></div>
+          <p class="card-meta">Coffin · Medium</p>
+          <button class="card-add" type="button">Add to bag</button>
+        </div>
+      </article>
+
+      <article class="card rv" data-name="Ice Butterfly" data-price="32.99">
+        <div class="card-ph">
+          <span class="tag">Best seller</span>
+          <img src="assets/products/ice-butterfly.png" alt="Ice Butterfly" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-row"><h3 class="card-name">Ice Butterfly</h3><span class="card-price">$32.99</span></div>
+          <p class="card-meta">Almond · Medium</p>
+          <button class="card-add" type="button">Add to bag</button>
+        </div>
+      </article>
+
+      <article class="card rv" data-name="Micro French Classic" data-price="29.99">
+        <div class="card-ph">
+          <img src="assets/products/micro-french-classic.png" alt="Micro French Classic" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-row"><h3 class="card-name">Micro French</h3><span class="card-price">$29.99</span></div>
+          <p class="card-meta">Square · Short</p>
+          <button class="card-add" type="button">Add to bag</button>
+        </div>
+      </article>
+
+      <article class="card rv" data-name="Coquette Ribbon Pearl" data-price="34.99">
+        <div class="card-ph">
+          <span class="tag">New</span>
+          <img src="assets/products/coquette-ribbon-pearl.png" alt="Coquette Ribbon Pearl" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-row"><h3 class="card-name">Coquette Ribbon</h3><span class="card-price">$34.99</span></div>
+          <p class="card-meta">Coffin · Short</p>
+          <button class="card-add" type="button">Add to bag</button>
+        </div>
+      </article>
+
+      <article class="card rv" data-name="Pink Mist Aura" data-price="31.99">
+        <div class="card-ph">
+          <img src="assets/products/pink-mist-aura.png" alt="Pink Mist Aura" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-row"><h3 class="card-name">Pink Mist Aura</h3><span class="card-price">$31.99</span></div>
+          <p class="card-meta">Oval · Medium</p>
+          <button class="card-add" type="button">Add to bag</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DARK VS ================= -->
+<section class="section dark" id="craft">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-index">02 — The math</span>
+        <h2 class="h2">The salon chair<br>costs more than money.</h2>
+      </div>
+      <div class="right">
+        <p class="lede">Two hours, one drill, and a nail bed that never quite recovers. Here is what the same three weeks look like on the other side.</p>
+      </div>
+    </div>
+
+    <div class="vs">
+      <div class="vs-col">
+        <h3>Salon acrylics</h3>
+        <p class="vs-sub">Every 2–3 weeks</p>
+        <ul class="vs-list">
+          <li><span class="vs-num">01</span><span>$80–$150 plus tip, per appointment — forever.</span></li>
+          <li><span class="vs-num">02</span><span>Two hours in a chair, breathing monomer.</span></li>
+          <li><span class="vs-num">03</span><span>Electric file thins the natural nail plate.</span></li>
+          <li><span class="vs-num">04</span><span>One design until the next paid refill.</span></li>
+        </ul>
+      </div>
+
+      <div class="vs-col">
+        <h3>Miko Miko</h3>
+        <p class="vs-sub">Whenever you want</p>
+        <ul class="vs-list">
+          <li class="ok"><span class="vs-num">01</span><span>$27–$35 a set. Roughly $20 with the 3-set box.</span></li>
+          <li class="ok"><span class="vs-num">02</span><span>Ten minutes at the kitchen table, no fumes.</span></li>
+          <li class="ok"><span class="vs-num">03</span><span>Warm soak, ten minutes, lifts off clean.</span></li>
+          <li class="ok"><span class="vs-num">04</span><span>Five wears. Swap the whole look in minutes.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CRAFT SPLIT ================= -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-media rv">
+        <img src="assets/products/athena-relief.png" alt="Athena Relief 3D hand-sculpted press-on nails" loading="lazy">
+      </div>
+      <div class="split-copy rv">
+        <span class="eyebrow">03 — The making</span>
+        <h2 class="h2">Painted by hand,<br><em>layer by layer.</em></h2>
+        <p class="lede">No printer, no press mould, no shortcuts. Every set passes through the same five stages a salon manicure does — just cured before it reaches you.</p>
+        <ul class="feat-list">
+          <li><span class="n">01</span><span><b>Base &amp; structure</b>Builder gel builds the apex so the tip never flexes or lifts.</span></li>
+          <li><span class="n">02</span><span><b>Colour</b>Two to three cured coats — magnetised cat-eye, chrome, or flat gloss.</span></li>
+          <li><span class="n">03</span><span><b>Artwork</b>3D charms, hand-cut foil, micro-french lines. Brush, not decal.</span></li>
+          <li><span class="n">04</span><span><b>Seal</b>A UV top coat cured to a glass finish that survives three weeks of dishwashing.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIZING ================= -->
+<section class="section" id="sizing" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-index">04 — Fit</span>
+        <h2 class="h2">Five numbers.<br><em>One perfect fit.</em></h2>
+      </div>
+      <div class="right">
+        <p class="lede">Measure the widest curve of each nail bed in millimetres. Type them in — the kit is chosen for you. If one or two fingers miss, we replace those tips free.</p>
+      </div>
+    </div>
+
+    <div class="sizing-grid">
+      <div class="sizing-form">
+        <div class="finger-row">
+          <label for="f1">Thumb</label><span class="bar"><i></i></span><input id="f1" type="number" inputmode="decimal" value="15" min="8" max="24" step="0.5" aria-label="Thumb width in millimetres">
+        </div>
+        <div class="finger-row">
+          <label for="f2">Index</label><span class="bar"><i></i></span><input id="f2" type="number" inputmode="decimal" value="11" min="6" max="20" step="0.5" aria-label="Index width in millimetres">
+        </div>
+        <div class="finger-row">
+          <label for="f3">Middle</label><span class="bar"><i></i></span><input id="f3" type="number" inputmode="decimal" value="12" min="6" max="20" step="0.5" aria-label="Middle width in millimetres">
+        </div>
+        <div class="finger-row">
+          <label for="f4">Ring</label><span class="bar"><i></i></span><input id="f4" type="number" inputmode="decimal" value="11" min="6" max="20" step="0.5" aria-label="Ring width in millimetres">
+        </div>
+        <div class="finger-row">
+          <label for="f5">Pinky</label><span class="bar"><i></i></span><input id="f5" type="number" inputmode="decimal" value="8" min="5" max="18" step="0.5" aria-label="Pinky width in millimetres">
+        </div>
+        <p class="hero-note">No tape measure? The $3.99 clear sizing kit ships free and comes with a $5 credit.</p>
+        <a href="#" class="btn btn--ghost" style="align-self:flex-start">Order sizing kit</a>
+      </div>
+
+      <div class="result rv">
+        <div>
+          <div class="result-size"><small>Your kit</small><span id="sizeName">Size S</span></div>
+        </div>
+        <div class="result-map" id="sizeMap">
+          <div><span>Thumb</span><span id="m1">15 mm</span></div>
+          <div><span>Index</span><span id="m2">11 mm</span></div>
+          <div><span>Middle</span><span id="m3">12 mm</span></div>
+          <div><span>Ring</span><span id="m4">11 mm</span></div>
+          <div><span>Pinky</span><span id="m5">8 mm</span></div>
+        </div>
+        <p class="result-note" id="sizeNote">Matches standard Size S — the fit for roughly 65% of hands.</p>
+        <button class="btn btn--block" type="button" id="sizeCta">Shop sets in this size</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPLY ================= -->
+<section class="section" id="apply" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-index">05 — Routine</span>
+        <h2 class="h2">Three steps.<br><em>Ten minutes.</em></h2>
+      </div>
+      <div class="right">
+        <p class="lede">Two adhesives come in every box: sticky tabs for a long weekend, solid resin glue for a full three weeks.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step rv">
+        <span class="step-n">01</span>
+        <h3>Prep &amp; dehydrate</h3>
+        <p>Push the cuticles back with the orange stick. Buff the surface lightly, then wipe with the alcohol pad — oil is the only reason a set lifts early.</p>
+      </div>
+      <div class="step rv">
+        <span class="step-n">02</span>
+        <h3>Choose your adhesive</h3>
+        <p><b>Tabs</b> for three to five days. <b>Solid resin glue</b> for two to three weeks — one droplet at the base of the tip, no flooding the cuticle.</p>
+      </div>
+      <div class="step rv">
+        <span class="step-n">03</span>
+        <h3>Press at 45 degrees</h3>
+        <p>Touch the cuticle edge first, slide down, hold thirty seconds. Keep hands out of hot water for the first two hours while the bond settles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTES ================= -->
+<section class="section section--tight" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-index">06 — Wearers</span>
+        <h2 class="h2">No inflated count.<br><em>Just the sets.</em></h2>
+      </div>
+      <div class="right">
+        <p class="lede">We're a new atelier. These are early customers, photographed and quoted as they wrote in.</p>
+      </div>
+    </div>
+
+    <div class="quotes">
+      <blockquote class="quote rv">
+        <span class="quote-marks">&ldquo;</span>
+        <p>I wore the Ice Butterfly set to a wedding and three people asked which salon I go to. The answer was my kitchen.</p>
+        <footer><b>Sarah M.</b><span>Los Angeles · Verified</span></footer>
+      </blockquote>
+      <blockquote class="quote rv">
+        <span class="quote-marks">&ldquo;</span>
+        <p>The sizing tool was right on the first try. I've had two brands send back a refund instead of a fit.</p>
+        <footer><b>Jessica L.</b><span>London · Verified</span></footer>
+      </blockquote>
+      <blockquote class="quote rv">
+        <span class="quote-marks">&ldquo;</span>
+        <p>Fifteen minutes including trying them on. I don't have two hours to give a salon chair anymore.</p>
+        <footer><b>Amanda K.</b><span>Toronto · Verified</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY STRIP ================= -->
+<section class="section section--tight" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:24px">
+      <div>
+        <span class="sec-index">07 — Studio</span>
+        <h2 class="h2" style="font-size:clamp(26px,3.6vw,40px)">From the atelier</h2>
+      </div>
+      <div class="right">
+        <p class="lede" style="font-size:14px">Tag @mikomiko.nails and we'll feature the wear — plus a $100 credit each month.</p>
+      </div>
+    </div>
+
+    <div class="strip">
+      <figure class="strip-item">
+        <div class="ph"><img src="assets/products/midnight-cross.png" alt="Midnight Cross chrome press-on nails" loading="lazy"></div>
+        <figcaption><span>Midnight Cross</span><span>08</span></figcaption>
+      </figure>
+      <figure class="strip-item">
+        <div class="ph"><img src="assets/products/champagne-nye-chrome.png" alt="Champagne chrome press-on nails" loading="lazy"></div>
+        <figcaption><span>Champagne Chrome</span><span>09</span></figcaption>
+      </figure>
+      <figure class="strip-item">
+        <div class="ph"><img src="assets/products/mocha-muse.png" alt="Mocha Muse short almond press-on nails" loading="lazy"></div>
+        <figcaption><span>Mocha Muse</span><span>10</span></figcaption>
+      </figure>
+      <figure class="strip-item">
+        <div class="ph"><img src="assets/products/witch-night-purple.png" alt="Witch Night Purple press-on nails" loading="lazy"></div>
+        <figcaption><span>Witch Night</span><span>11</span></figcaption>
+      </figure>
+      <figure class="strip-item">
+        <div class="ph"><img src="assets/products/coquette-ribbon-pearl.png" alt="Coquette ribbon pearl press-on nails" loading="lazy"></div>
+        <figcaption><span>Coquette</span><span>05</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-index">08 — Questions</span>
+        <h2 class="h2">The honest answers.</h2>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details open>
+        <summary>How long do they actually stay on?<span class="sign"></span></summary>
+        <p>Three to five days on the sticky tabs — enough for a weekend, a shoot, or an event. Two to three weeks on the solid resin glue, through showers, typing and washing up.</p>
+      </details>
+      <details>
+        <summary>Are these handmade or printed?<span class="sign"></span></summary>
+        <p>Handmade. Base gel, two to three cured colour coats, hand-applied art and charms, then a UV top seal. There is no printer in the studio.</p>
+      </details>
+      <details>
+        <summary>What if a couple of nails don't fit?<span class="sign"></span></summary>
+        <p>Message support with your measurements and we send replacement tips in the right size, free. That's the whole guarantee — no return shipping, no restocking fee.</p>
+      </details>
+      <details>
+        <summary>How fast is shipping?<span class="sign"></span></summary>
+        <p>Sets ship within 48 hours of order. Express to the US, UK, Canada and Australia lands in seven to ten business days with door-to-door tracking.</p>
+      </details>
+      <details>
+        <summary>How do I take them off safely?<span class="sign"></span></summary>
+        <p>Warm water, a drop of soap and cuticle oil, ten minutes. The set lifts on its own. Never pry or use acetone on the natural nail.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="news">
+  <div class="wrap news-in">
+    <div>
+      <span class="eyebrow">09 — The list</span>
+      <h2 class="h2" style="margin-top:14px">Fifteen percent,<br><em>and first look.</em></h2>
+      <p class="lede" style="margin-top:14px">Drop announcements go to the list 24 hours before the site. No daily mail, no resends.</p>
+    </div>
+    <form class="news-form" id="newsForm">
+      <div class="news-field">
+        <input type="email" placeholder="you@email.com" required aria-label="Email address">
+        <button type="submit">Join &rarr;</button>
+      </div>
+      <p class="news-fine">One email per drop. Unsubscribe in a click.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#">Miko <span style="color:#8E5A66">Miko</span></a>
+        <p>Hand-painted press-on nails with a real salon gel finish. Ten minutes to wear, three weeks to keep, zero damage when they come off.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a href="#drop">The Drop</a>
+        <a href="#drop">Halloween</a>
+        <a href="#drop">3-Set Box</a>
+        <a href="#sizing">Sizing Kit</a>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <a href="#apply">How to apply</a>
+        <a href="#sizing">Size guide</a>
+        <a href="#">Shipping &amp; returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Studio</h4>
+        <a href="#craft">Our craft</a>
+        <a href="#">Ambassadors</a>
+        <a href="#">Press</a>
+        <a href="#">Terms &amp; privacy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2024 Miko Miko Nails · Ships in 48h · US / UK / CA / AU</span>
+      <div class="links">
+        <a href="https://www.instagram.com/mikomikonails" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@mikomiko.nails" target="_blank" rel="noopener">TikTok</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- mobile drawer ---------- */
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  burger.addEventListener('click', function(){
+    var open = drawer.getAttribute('data-open') === 'true';
+    drawer.setAttribute('data-open', String(!open));
+    burger.setAttribute('aria-expanded', String(!open));
+  });
+  drawer.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      drawer.setAttribute('data-open','false');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- ticker duplication ---------- */
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- bag + toast ---------- */
+  var bag = 0;
+  var bagCount = document.getElementById('bagCount');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  document.querySelectorAll('.card-add').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      bag += 1;
+      bagCount.textContent = String(bag);
+      var card = btn.closest('.card');
+      var name = card ? card.getAttribute('data-name') : 'Set';
+      showToast(name + ' — added');
+    });
+  });
+
+  document.getElementById('bagLink').addEventListener('click', function(e){
+    e.preventDefault();
+    showToast(bag === 0 ? 'Your bag is empty' : bag + ' set' + (bag>1?'s':'') + ' in the bag');
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- sizing calculator ---------- */
+  var ids = ['f1','f2','f3','f4','f5'];
+  var inputs = ids.map(function(id){ return document.getElementById(id); });
+  var bars = inputs.map(function(i){ return i.closest('.finger-row').querySelector('.bar i'); });
+  var sizeName = document.getElementById('sizeName');
+  var sizeNote = document.getElementById('sizeNote');
+  var mapCells = ids.map(function(_,k){ return document.getElementById('m' + (k+1)); });
+
+  var BANDS = [
+    { key:'XS', min:0,    label:'Size XS', note:'Narrow beds — XS covers hands under 55 mm total.' },
+    { key:'S',  min:55,   label:'Size S',  note:'Matches standard Size S — the fit for roughly 65% of hands.' },
+    { key:'M',  min:62,   label:'Size M',  note:'Medium beds. About 25% of hands land here.' },
+    { key:'L',  min:69,   label:'Size L',  note:'Wide beds — L covers the top 10% of measurements.' }
+  ];
+
+  function readVal(i){
+    var v = parseFloat(i.value);
+    if (isNaN(v)) return 0;
+    return Math.min(Math.max(v, 0), 30);
+  }
+
+  function update(){
+    var vals = inputs.map(readVal);
+    var total = vals.reduce(function(a,b){ return a + b; }, 0);
+
+    // bars
+    vals.forEach(function(v,k){
+      bars[k].style.width = Math.min(100, (v / 24) * 100) + '%';
+    });
+
+    // map
+    vals.forEach(function(v,k){
+      if (mapCells[k]) mapCells[k].textContent = (v ? v.toFixed(1).replace('.0','') : '—') + ' mm';
+    });
+
+    if (total === 0){
+      sizeName.textContent = '—';
+      sizeNote.textContent = 'Enter five widths to see your kit.';
+      return;
+    }
+
+    var band = BANDS[0];
+    for (var i = 0; i < BANDS.length; i++){
+      if (total >= BANDS[i].min) band = BANDS[i];
+    }
+    sizeName.textContent = band.label;
+    sizeNote.textContent = band.note;
+  }
+
+  inputs.forEach(function(i){ i.addEventListener('input', update); });
+  update();
+
+  document.getElementById('sizeCta').addEventListener('click', function(){
+    showToast(sizeName.textContent + ' saved to your bag note');
+    document.getElementById('drop').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ---------- newsletter ---------- */
+  document.getElementById('newsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.querySelector('input').value = '';
+    showToast('Check your inbox — 15% is on the way');
+  });
+})();
+</script>
+</body>
+</html>

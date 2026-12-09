@@ -1,0 +1,16 @@
+{
+  "name": "miko-miko-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Miko Miko storefront — Cloudflare Pages + Stripe Checkout",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "npm run build && wrangler pages dev dist",
+    "deploy": "npm run build && wrangler deploy",
+    "tail": "wrangler pages deployment tail --project-name miko-miko"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.2"
+  }
+}

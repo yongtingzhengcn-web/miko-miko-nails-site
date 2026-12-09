@@ -1,0 +1,31 @@
+/* Miko Miko — polish layer
+   Tasteful, page-agnostic upgrades: selection color, animated link underline,
+   staggered reveal timing. Loaded after the inline styles; respects
+   prefers-reduced-motion. */
+
+::selection{background:#4A1420;color:#FBF9F4}
+
+/* underline-slide on text links */
+.mast nav a,.mast .r a,footer ul a{position:relative;z-index:1}
+.mast nav a::after,.mast .r a::after,footer ul a::after{
+  content:'';position:absolute;left:0;bottom:-4px;height:1px;width:100%;
+  background:currentColor;transform:scaleX(0);transform-origin:right;
+  transition:transform .38s cubic-bezier(.16,1,.3,1);
+}
+.mast nav a:hover::after,.mast .r a:hover::after,footer ul a:hover::after,
+.mast nav a:focus-visible::after,footer ul a:focus-visible::after{
+  transform:scaleX(1);transform-origin:left;
+}
+
+/* gentle lift on product/set rows */
+.set{transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.set:hover{box-shadow:0 14px 30px -22px rgba(20,17,15,.28)}
+
+/* staggered reveal — delay set per-element by polish.js */
+.rv{transition-delay:var(--d,0ms)}
+
+@media (prefers-reduced-motion: reduce){
+  .mast nav a::after,.mast .r a::after,footer ul a::after{transition:none}
+  .rv{transition-delay:0ms!important}
+  .set{transition:background .4s}
+}
