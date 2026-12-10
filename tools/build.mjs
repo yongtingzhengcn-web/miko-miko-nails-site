@@ -82,6 +82,7 @@ function metaFor(out) {
     'terms.html': ['Terms of Sale — Miko Miko', 'Pricing, shipping, free fit replacements and returns.', '/terms'],
     'success.html': ['Order Received — Miko Miko', 'Thanks — your order is on its way.', '/success'],
     '404.html': ['Page Not Found — Miko Miko', 'That page is gone. Try the shop.', '/404.html'],
+    'redesign.html': ['Miko Miko — Atelier Kinetic Flagship Preview', 'Hand-painted salon gel press-on nails, crafted in five cured layers. Buy 2, get 1 free.', '/redesign'],
   };
   for (const cat of CATEGORIES) {
     map[cat.slug + '.html'] = [cat.title, cat.desc, '/' + cat.slug];
@@ -120,7 +121,7 @@ function injectMeta(html, out) {
 }
 
 const PAGES = [
-  'index-v13-chanel.html', 'about.html', 'product.html', 'collection.html',
+  'index-v13-chanel.html', 'redesign.html', 'about.html', 'product.html', 'collection.html',
   'bag.html', 'care.html', 'contact.html', 'success.html',
   'sizing.html', 'box.html', 'privacy.html', 'terms.html', '404.html',
 ];
@@ -199,14 +200,14 @@ cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
 console.log('assets copied');
 
 // ---- cache-bust js/css: /assets/* is immutable, so the URL must change with the content ----
-const VERSIONED = ['sets.js', 'cart.js', 'currency.js', 'extras.js', 'drawer.js', 'polish.css', 'polish.js', 'tracking.js', 'consent.js', 'gen/hero-wide.webp', 'gen/hero-social.webp', 'media/brand-film.mp4'];
+const VERSIONED = ['sets.js', 'cart.js', 'currency.js', 'extras.js', 'drawer.js', 'polish.css', 'polish.js', 'tracking.js', 'consent.js', 'gen/hero-wide.webp', 'gen/hero-social.webp', 'gen/editorial-ritual.webp', 'gen/editorial-craft.webp', 'gen/editorial-keepsake.webp', 'media/brand-film.mp4'];
 const stamp = {};
 for (const file of VERSIONED) {
   const path = join(DIST, 'assets', file);
   if (!existsSync(path)) continue;
   stamp[file] = createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8);
 }
-for (const name of ['index.html', 'about.html', 'product.html', 'collection.html', 'bag.html', 'care.html', 'contact.html', 'success.html', 'sizing.html', 'box.html', 'privacy.html', 'terms.html', '404.html', ...CATEGORIES.map((c) => c.slug + '.html')]) {
+for (const name of ['index.html', 'redesign.html', 'about.html', 'product.html', 'collection.html', 'bag.html', 'care.html', 'contact.html', 'success.html', 'sizing.html', 'box.html', 'privacy.html', 'terms.html', '404.html', ...CATEGORIES.map((c) => c.slug + '.html')]) {
   const path = join(DIST, name);
   let html = readFileSync(path, 'utf8');
   let changed = false;
