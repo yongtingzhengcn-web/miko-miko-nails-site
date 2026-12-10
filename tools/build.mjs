@@ -200,7 +200,7 @@ cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
 console.log('assets copied');
 
 // ---- cache-bust js/css: /assets/* is immutable, so the URL must change with the content ----
-const VERSIONED = ['sets.js', 'cart.js', 'currency.js', 'extras.js', 'drawer.js', 'polish.css', 'polish.js', 'tracking.js', 'consent.js', 'gen/hero-wide.webp', 'gen/hero-social.webp', 'gen/editorial-ritual.webp', 'gen/editorial-craft.webp', 'gen/editorial-keepsake.webp', 'media/brand-film.mp4'];
+const VERSIONED = ['sets.js', 'cart.js', 'currency.js', 'extras.js', 'drawer.js', 'polish.css', 'polish.js', 'tracking.js', 'consent.js', 'gen/hero-wide.webp', 'gen/hero-social.webp', 'gen/editorial-ritual.webp', 'gen/editorial-craft.webp', 'gen/editorial-keepsake.webp', 'gen/editorial-fit-hand.webp', 'media/brand-film.mp4'];
 const stamp = {};
 for (const file of VERSIONED) {
   const path = join(DIST, 'assets', file);
